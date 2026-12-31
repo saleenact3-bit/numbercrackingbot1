@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: telegram-level-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python levelbot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DB_PATH
+        value: /var/data/levelbot.db
+    disk:
+      name: levelbot-data
+      mountPath: /var/data
+      sizeGB: 1
